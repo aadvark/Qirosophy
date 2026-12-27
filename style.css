@@ -75,3 +75,5 @@ dialog{border:0;border-radius:20px;padding:18px;background:#1b1416;color:#fff;wi
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:22px}#rules h4{color:var(--gold)}#rules p{font-size:16px;color:#e8d6d1}#rules b{display:block;color:#fff;font:700 21px/1.2 var(--title);margin-bottom:4px}
 @media(max-width:800px){#rules{grid-template-columns:minmax(0,1fr)}}
+.aside a{color:var(--accent2)}
+.three>div:only-child{grid-column:1/-1}

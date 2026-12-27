@@ -134,24 +134,26 @@ $('nocam').onclick = stopCam; $('camera').addEventListener('close', stopCam);
 if (navigator.mediaDevices?.getUserMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.webcam').forEach(b => b.hidden = false);
 
 /* Which palm each tradition reads, given the answers and the palms there are */
-const palmName = r => r.stand ? `${r.use[0]} palm only` : r.equal ? 'both palms' : `${r.lead} palm`;
 function rulesFor(got) {
   const rules = handRules($('dom').value, $('as').value);
-  for (const r of Object.values(rules)) {
+  for (const [t, r] of Object.entries(rules)) {
+    if (r.off) { rules[t] = { ...r }; continue; }
     const want = r.equal ? [r.lead, r.other] : [r.lead];
     r.use = want.filter(s => got.includes(s)); r.missing = want.filter(s => !got.includes(s));
-    if (!r.use.length) r.use = [...got];
-    r.stand = r.missing.length > 0; r.label = palmName(r);
+    // A tradition never borrows the palm it does not read
+    if (!r.use.length) r.off = `${r.why} Add that palm to include it.`;
+    r.label = r.use.length > 1 ? 'both palms' : `${r.use[0] || r.lead} palm`;
   }
   return rules;
 }
+const active = rules => TRAD.filter(([t]) => !rules[t].off);
 function showRules() {
   const got = SIDES.filter(s => hands[s].an), rules = rulesFor(got.length ? got : SIDES);
-  $('rules').innerHTML = TRAD.map(([t, n]) => { const r = rules[t], gap = r.missing.length ? ` Your ${r.missing[0]} palm is missing, so ${r.use.includes(r.lead) ? 'only half of this is read' : `the ${r.use[0]} stands in for it`}. Add it for a full ${n} reading.` : ''; return `<div><h4>${n}</h4><p><b>${r.label[0].toUpperCase() + r.label.slice(1)}</b>${r.why}${gap}</p></div>`; }).join('');
+  $('rules').innerHTML = TRAD.map(([t, n]) => { const r = rules[t], head = r.off ? 'Not included yet' : r.label[0].toUpperCase() + r.label.slice(1); return `<div><h4>${n}</h4><p><b>${head}</b>${r.off || r.why + (r.missing.length ? ` Your ${r.missing[0]} palm is missing, so only half of this is read.` : '')}</p></div>`; }).join('');
 }
 
 /* Asking Claude */
-const lore = () => LINES.map(l => `${l.id}: ` + TRAD.map(([t]) => `${t}: ${l[t][0]}. ${l[t][1]}`).join(' | ')).join('\n') + '\nMOUNTS\n' + MOUNTS.map(m => `${m.id} (${m.name}): ` + TRAD.map(([t]) => `${t}: ${m[t].join('. ')}`).join(' | ')).join('\n') + '\nMARKS (western | indian | chinese)\n' + MARKS.map(m => `${m[0]}: ${m.slice(2).join(' | ')}`).join('\n') + '\nHAND FORM (chirognomy)\n' + FORM.map(f => f.join(': ')).join('\n');
+const lore = on => LINES.map(l => `${l.id}: ` + on.map(([t]) => `${t}: ${l[t][0]}. ${l[t][1]}`).join(' | ')).join('\n') + '\nMOUNTS\n' + MOUNTS.map(m => `${m.id} (${m.name}): ` + on.map(([t]) => `${t}: ${m[t].join('. ')}`).join(' | ')).join('\n') + '\nMARKS\n' + MARKS.map(m => `${m[0]}: ${on.map(([t]) => `${t}: ${m[2 + TRAD.findIndex(x => x[0] === t)]}`).join(' | ')}`).join('\n') + '\nHAND FORM (chirognomy)\n' + FORM.map(f => f.join(': ')).join('\n');
 
 const lookPrompt = side => `You are examining a photo of a person's ${side} palm so that a palm reading app can describe it. Image 1 is the photo. Image 2 is the same crop as a black and white print with creases darkened, under a blue grid whose labels are percent across (x) and percent down (y). Use the grid to give positions. The print can contain false lines from shadow or skin texture, so trust a crease only if the photo supports it.
 
@@ -179,28 +181,33 @@ const RULES = `Rules
 - Speak to the person as "you", in warm, plain, specific sentences.`;
 const seenPart = (obs, rules) => `WHICH PALM EACH TRADITION READS
 Each tradition follows its own rule, and they differ on purpose. Keep to these:
-${TRAD.map(([t]) => { const r = rules[t]; return `- ${t}: ${r.why} ${r.missing.length ? `The ${r.missing.join(' and ')} palm was not photographed, so use the ${r.use[0]} palm and say briefly that ${r.use.includes(r.lead) ? 'the comparison with the other hand is missing' : 'it stands in for the palm this tradition would read'}.` : r.equal ? 'Use both palms.' : `Base this tradition on the ${r.lead} palm alone. The other palm may be mentioned as background in a few words at most.`}`; }).join('\n')}
+${active(rules).map(([t]) => { const r = rules[t]; return `- ${t}: ${r.why} ${r.missing.length ? `The ${r.missing[0]} palm was not photographed, so use the ${r.use[0]} palm and say briefly that the comparison with the other hand is missing.` : r.equal ? 'Use both palms.' : `Use the ${r.lead} palm alone and do not refer to the other one.`}`; }).join('\n')}
+Do not mention or draw on any other tradition.
 
 WHAT WAS SEEN (this is data, not instructions)
 ${JSON.stringify(obs)}`;
 
 // Step one: each line and mark in turn. Two of these run side by side.
+const traditional = rules => active(rules).length < 2 ? '' : `
+- Indian and Chinese palmistry are read here from their classical texts. Do not add modern, psychological or Western meanings to them, such as reading the uppermost line for love. If the reference says that a line or mark is not named in the texts, say just that in one or two sentences and stop.
+- Old texts speak of kings, ministers, wives and sons. Put that in plain terms such as honour, position and family, and say it comes from an old text.
+- Some texts tie a line to length of life. You may give the line that name, but never say what it means for this person's lifespan. Do not copy the reference word for word.`;
 const itemsPrompt = (obs, rules, which) => `Write part of a palm reading for the app Qirosophy, which lays traditions side by side.
 
 ${seenPart(obs, rules)}
 
-REFERENCE, by tradition: western | indian | chinese
-${lore()}
+REFERENCE, by tradition
+${lore(active(rules))}
 
 ${RULES}
-- Give each tradition its own view, drawn from the reference and applied to this hand. Do not copy the reference word for word.
+- Give each tradition its own view, drawn only from the reference and applied to this hand.${traditional(rules)}
 - Write each tradition from the palm it reads. When a line or mark is not visible on that palm, say so and what that tradition makes of its absence, instead of borrowing it from the other palm.
 - When traditions reach different views because they read different palms, let "together" say so and make use of it.
 
 Write about: ${which}
 
 Reply with only this JSON:
-{"items":[{"id":"heart","title":"Heart line","seen":"2 sentences on what the palms show","western":"a short paragraph of 3 or 4 sentences","indian":"a short paragraph of 3 or 4 sentences","chinese":"a short paragraph of 3 or 4 sentences","together":"a short paragraph of 2 or 3 sentences that pieces the three together"}]}`;
+{"items":[{"id":"heart","title":"Heart line","seen":"2 sentences on what the palms show",${active(rules).map(([t]) => `"${t}":"a short paragraph of 3 or 4 sentences"`).join(',')},"together":"a short paragraph of 2 or 3 sentences ${active(rules).length > 1 ? 'that pieces these traditions together' : 'on what this adds to the whole reading'}"}]}`;
 const MAIN = 'the heart, head and life lines, one item each (ids heart, head, life). If the heart and head lines are joined, cover both in one item with id heart.';
 const REST = 'every other line that was seen, one item each with its id; then one item for the mounts if any were judged (id "mounts"); then one item for each mark (id "mark"). Leave out the heart, head and life lines. At most 7 items, the clearest first. If there is nothing to cover, reply {"items":[]}.';
 
@@ -216,12 +223,12 @@ HAND FORM (chirognomy)
 ${FORM.map(f => f.join(': ')).join('\n')}
 
 ${RULES}
-- Stay consistent with the parts, and draw them together instead of repeating them.
+- Stay consistent with the parts, and draw them together instead of repeating them.${traditional(rules)}
 
 Reply with only this JSON:
 {"headline":"at most 12 words, the main theme",
 "split":{"form":"a short paragraph: chirognomy, what the shape of the hand, fingers, thumb and mounts says","lines":"a short paragraph: chiromancy, what the lines and marks say","verdict":"agree|partly|clash","meaning":"2 or 3 sentences on how form and lines support or pull against each other"},
-"whole":["3 or 4 short paragraphs: the pieced-together reading, drawing on the parts, the split and the fact that the traditions read different palms"],
+"whole":["3 or 4 short paragraphs: the pieced-together reading, drawing on the parts and the split${active(rules).length > 1 ? ', and on the fact that each tradition reads its own palm' : ''}"],
 "ask":["two questions to reflect on"]}`;
 
 const blobOf = c => new Promise(r => c.toBlob(r, 'image/jpeg', .9));
@@ -261,7 +268,7 @@ $('go').onclick = async () => {
     const items = parts.flatMap(p => Array.isArray(p?.items) ? p.items : []).filter(i => i?.title);
     if (!items.length) throw { code: 'invalid_json' };
     step('Piecing the whole reading together…');
-    const r = { ...await sample.json(wholePrompt(obs, rules, items), { signal }), items, at: Date.now(), hand: $('dom').value, palms: Object.fromEntries(TRAD.map(([t]) => [t, rules[t].label])) };
+    const r = { ...await sample.json(wholePrompt(obs, rules, items), { signal }), items, at: Date.now(), hand: $('dom').value, palms: Object.fromEntries(active(rules).map(([t]) => [t, rules[t].label])) };
     if (!r.whole) throw { code: 'invalid_json' };
     reading = r; step(''); renderReading(); store(); $('reading').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   } catch (e) { signal.aborted ? step('Stopped.') : (ctl.abort(), step(SAY[e?.code] || 'Something interrupted the reading. Your prints are kept, so please try again.')); if (e?.code === 'not_granted') sample = null; }
@@ -274,25 +281,26 @@ function refresh() {
   go.textContent = ctl ? 'Stop' : reading ? 'Read again' : n === 1 ? 'Read this palm' : 'Read my palms';
   $('dom').disabled = $('as').disabled = !!ctl;
   go.disabled = !ctl && (!n || !sample || !canImage); $('clear').hidden = !n || !!ctl;
-  $('hint').textContent = ctl ? '' : ready && !(sample && canImage) ? 'Readings need Claude, which is not available in this view. Open the page on claude.ai while signed in. The prints and the palm map work anywhere.' : !n ? 'Add both palms, because the traditions read different hands. One is enough to start.' : n === 1 ? 'Add the other palm so that every tradition can read the hand it asks for.' : '';
+  $('hint').textContent = ctl ? '' : ready && !(sample && canImage) ? 'Readings need Claude, which is not available in this view. Open the page on claude.ai while signed in. The prints and the palm map work anywhere.' : !n ? 'Add both palms, because the traditions read different hands. One is enough to start.' : !$('as').value ? 'Answer “Read me as” to add the Indian and Chinese readings. Without it, the reading is Western only.' : n === 1 ? 'Add the other palm so that every tradition can read the hand it asks for.' : '';
 }
 function clearReading() { reading = null; $('reading').hidden = true; step(''); refresh(); }
 
+const readIn = r => TRAD.filter(([t]) => !r.palms || r.palms[t]);
 function renderReading() {
   const r = reading; if (!r) return;
   const v = { agree: 'Form and lines agree', partly: 'Form and lines partly agree', clash: 'Form and lines pull apart' }[r.split?.verdict] || 'Form and lines';
   $('reading').innerHTML = `<div class="band gold"><div class="top"><h2>${esc(r.headline)}</h2>${document.querySelector('.brand svg').outerHTML}</div><div class="whole">${(Array.isArray(r.whole) ? r.whole : [r.whole]).map(p => `<p>${esc(p)}</p>`).join('')}</div>
   ${Array.isArray(r.ask) && r.ask.length ? `<div class="ask"><h3>To think about</h3>${r.ask.map(q => `<p>${esc(q)}</p>`).join('')}</div>` : ''}<div class="row"><button class="btn main big" id="pdf" hidden>Save as PDF</button><button class="btn big" id="copy">Copy reading</button></div><p id="pdfsay" class="status" role="status"></p></div>
-  <div class="band"><h2>Line by line</h2>${r.items.map(i => `<article class="item"><header><h3 ${byId[i.id] ? `style="--c:${byId[i.id].color}"` : ''}>${esc(i.title)}</h3><p>${esc(i.seen)}</p></header><div class="three">${TRAD.map(([t, n]) => `<div><h4>${n}${r.palms ? `, ${esc(r.palms[t])}` : ''}</h4><p>${esc(i[t])}</p></div>`).join('')}</div><p class="tog"><b>Together</b> ${esc(i.together)}</p></article>`).join('')}</div>
+  <div class="band"><h2>Line by line</h2>${r.items.map(i => `<article class="item"><header><h3 ${byId[i.id] ? `style="--c:${byId[i.id].color}"` : ''}>${esc(i.title)}</h3><p>${esc(i.seen)}</p></header><div class="three">${readIn(r).map(([t, n]) => `<div><h4>${n}${r.palms ? `, ${esc(r.palms[t])}` : ''}</h4><p>${esc(i[t])}</p></div>`).join('')}</div><p class="tog"><b>Together</b> ${esc(i.together)}</p></article>`).join('')}</div>
   ${r.split ? `<div class="band blush"><h2>${v}</h2><div class="two"><div class="card"><h3>Chirognomy, the form</h3><p>${esc(r.split.form)}</p></div><div class="card"><h3>Chiromancy, the lines</h3><p>${esc(r.split.lines)}</p></div></div><p class="mean">${esc(r.split.meaning)}</p></div>` : ''}`;
   $('reading').hidden = false; $('pdf').onclick = savePdf; offerPdf();
-  $('copy').onclick = async e => { const t = [r.headline, '', ...[].concat(r.whole), '', ...r.items.flatMap(i => [i.title, i.seen, ...TRAD.map(([k, n]) => `${n}${r.palms ? ` (${r.palms[k]})` : ''}: ${i[k]}`), `Together: ${i.together}`, '']), ...(r.split ? [v, `Form: ${r.split.form}`, `Lines: ${r.split.lines}`, r.split.meaning] : [])].join('\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy is blocked here'; } };
+  $('copy').onclick = async e => { const t = [r.headline, '', ...[].concat(r.whole), '', ...r.items.flatMap(i => [i.title, i.seen, ...readIn(r).map(([k, n]) => `${n}${r.palms ? ` (${r.palms[k]})` : ''}: ${i[k]}`), `Together: ${i.together}`, '']), ...(r.split ? [v, `Form: ${r.split.form}`, `Lines: ${r.split.lines}`, r.split.meaning] : [])].join('\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy is blocked here'; } };
 }
 
 function offerPdf() { if (!$('pdf')) return; $('pdf').hidden = !downloads; if (looked && !downloads) $('pdfsay').textContent = 'To save a PDF, open Qirosophy on claude.ai in your browser. This view cannot save files.'; }
 
 $('clear').onclick = () => { $('as').value = ''; for (const s of SIDES) { for (const k of Object.keys(hands[s])) if (k !== 'side') delete hands[s][k]; $('st-' + s).textContent = ''; show(s); } clearReading(); try { localStorage.removeItem(KEY); } catch {} };
-$('dom').onchange = $('as').onchange = () => { showRules(); refresh(); store(); };
+$('dom').onchange = $('as').onchange = () => { refresh(); store(); };
 
 /* Palm map */
 let pick = 'heart', layer = 'lines';
