@@ -13,7 +13,7 @@ const guide = side => `<svg viewBox="40 14 370 526" aria-hidden="true"><g ${side
 
 /* Capture plates */
 $('plates').innerHTML = SIDES.map(s => `<section class="plate" id="p-${s}" aria-labelledby="h-${s}">
-  <h2 id="h-${s}">${s === 'left' ? 'Left' : 'Right'} palm</h2>
+  <h3 id="h-${s}">${s === 'left' ? 'Left' : 'Right'} palm</h3>
   <div class="paper" id="paper-${s}">${guide(s)}</div>
   <p class="status" id="st-${s}" role="status"></p>
   <div class="row empty">
@@ -71,7 +71,7 @@ const linesOf = h => (h.obs?.lines || []).filter(l => byId[l.id] && l.path?.leng
 function overlay(h) {
   const w = h.an.w, H = h.an.h, u = Math.max(w, H) / 100, used = [];
   let s = '';
-  for (const l of linesOf(h)) s += `<polyline points="${l.path.map(p => `${p[0] * w / 100},${p[1] * H / 100}`).join(' ')}" fill="none" stroke="${byId[l.id].color}" stroke-width="${u * .75}" stroke-linecap="round" stroke-linejoin="round" ${l.clarity === 'faint' ? `stroke-dasharray="${u * 1.6} ${u * 1.3}"` : ''}/>`;
+  for (const casing of [true, false]) for (const l of linesOf(h)) s += `<polyline points="${l.path.map(p => `${p[0] * w / 100},${p[1] * H / 100}`).join(' ')}" fill="none" stroke="${casing ? '#fff' : byId[l.id].color}" stroke-width="${u * (casing ? 1.7 : .85)}" stroke-linecap="round" stroke-linejoin="round" ${!casing && l.clarity === 'faint' ? `stroke-dasharray="${u * 1.6} ${u * 1.3}"` : ''}/>`;
   const marks = h.obs.marks.map((m, i) => `<circle cx="${m.x * w / 100}" cy="${m.y * H / 100}" r="${u * 2.2}" fill="none" stroke="#111" stroke-width="${u * .4}"/><text x="${m.x * w / 100 + u * 2.8}" y="${m.y * H / 100 + u}" class="tag" font-size="${u * 2.8}" stroke-width="${u}">${esc(m.type)}</text>`).join('');
   for (const l of linesOf(h)) {
     const p = l.path[l.path.length >> 1], len = byId[l.id].name.length * u * 1.6; let x = Math.min(w - len - u, Math.max(u, p[0] * w / 100 + u)), y = p[1] * H / 100 - u * 1.2;
@@ -258,10 +258,10 @@ function clearReading() { reading = null; $('reading').hidden = true; step(''); 
 function renderReading() {
   const r = reading; if (!r) return;
   const v = { agree: 'Form and lines agree', partly: 'Form and lines partly agree', clash: 'Form and lines pull apart' }[r.split?.verdict] || 'Form and lines';
-  $('reading').innerHTML = `<div class="band dark"><h2>${esc(r.headline)}</h2><div class="whole">${(Array.isArray(r.whole) ? r.whole : [r.whole]).map(p => `<p>${esc(p)}</p>`).join('')}</div>
-  ${Array.isArray(r.ask) && r.ask.length ? `<div class="ask"><h3>To think about</h3>${r.ask.map(q => `<p>${esc(q)}</p>`).join('')}</div>` : ''}<div class="row"><button class="btn gilt" id="pdf" hidden>Save as PDF</button><button class="btn" id="copy">Copy reading</button></div><p id="pdfsay" class="status" role="status"></p></div>
+  $('reading').innerHTML = `<div class="band gold"><div class="top"><h2>${esc(r.headline)}</h2>${document.querySelector('.brand svg').outerHTML}</div><div class="whole">${(Array.isArray(r.whole) ? r.whole : [r.whole]).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+  ${Array.isArray(r.ask) && r.ask.length ? `<div class="ask"><h3>To think about</h3>${r.ask.map(q => `<p>${esc(q)}</p>`).join('')}</div>` : ''}<div class="row"><button class="btn main big" id="pdf" hidden>Save as PDF</button><button class="btn big" id="copy">Copy reading</button></div><p id="pdfsay" class="status" role="status"></p></div>
   <div class="band"><h2>Line by line</h2>${r.items.map(i => `<article class="item"><header><h3 ${byId[i.id] ? `style="--c:${byId[i.id].color}"` : ''}>${esc(i.title)}</h3><p>${esc(i.seen)}</p></header><div class="three">${TRAD.map(([t, n]) => `<div><h4>${n}</h4><p>${esc(i[t])}</p></div>`).join('')}</div><p class="tog"><b>Together</b> ${esc(i.together)}</p></article>`).join('')}</div>
-  ${r.split ? `<div class="band gold"><h2>${v}</h2><div class="two"><div><h3>Chirognomy, the form</h3><p>${esc(r.split.form)}</p></div><div><h3>Chiromancy, the lines</h3><p>${esc(r.split.lines)}</p></div></div><p class="mean">${esc(r.split.meaning)}</p></div>` : ''}`;
+  ${r.split ? `<div class="band blush"><h2>${v}</h2><div class="two"><div class="card"><h3>Chirognomy, the form</h3><p>${esc(r.split.form)}</p></div><div class="card"><h3>Chiromancy, the lines</h3><p>${esc(r.split.lines)}</p></div></div><p class="mean">${esc(r.split.meaning)}</p></div>` : ''}`;
   $('reading').hidden = false; $('pdf').onclick = savePdf; offerPdf();
   $('copy').onclick = async e => { const t = [r.headline, '', ...[].concat(r.whole), '', ...r.items.flatMap(i => [i.title, i.seen, ...TRAD.map(([k, n]) => `${n}: ${i[k]}`), `Together: ${i.together}`, '']), ...(r.split ? [v, `Form: ${r.split.form}`, `Lines: ${r.split.lines}`, r.split.meaning] : [])].join('\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy is blocked here'; } };
 }
@@ -284,7 +284,7 @@ function map() {
 $('atlas').addEventListener('click', e => { const b = e.target.closest('[data-id],[data-layer]'); if (!b) return; if (b.dataset.layer) { layer = b.dataset.layer; pick = layer === 'lines' ? 'heart' : 'venus'; } else pick = b.dataset.id; const had = document.activeElement?.dataset?.id; map(); if (had) $('names').querySelector(`[data-id="${pick}"]`)?.focus(); });
 $('marks').innerHTML = MARKS.map(m => `<article class="item"><h3 class="mk"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${m[1]}"/></svg>${m[0]}</h3><div class="three">${TRAD.map(([, n], i) => `<div><h4>${n}</h4><p>${m[i + 2]}</p></div>`).join('')}</div></article>`).join('');
 $('form').innerHTML = FORM.map(f => `<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
-$('branches').innerHTML = BRANCHES.map(b => `<div><h3>${b[0]}</h3><b>${b[1]}</b><p>${b[2]}</p></div>`).join('');
+$('branches').innerHTML = BRANCHES.map((b, i) => `<div class="card">${i ? `<svg viewBox="70 230 260 280" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" aria-hidden="true"><g transform="matrix(-1 0 0 1 400 0)">${LINES.slice(0, 4).map(l => `<path d="${l.d}"/>`).join('')}</g></svg>` : '<img src="design/art/hand-outline-white.png" alt="">'}<h3>${b[0]}</h3><b>${b[1]}</b><p>${b[2]}</p></div>`).join('');
 $('schools').innerHTML = SCHOOLS.map(b => `<div><h3>${b[0]}</h3><b>${b[1]}</b><p>${b[2]}</p></div>`).join('');
 $('history').innerHTML = ORIGINS.map(o => `<div><dt>${o[0]}</dt><dd>${o[1]}</dd></div>`).join('');
 map();

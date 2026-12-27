@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Qirosophy</title>
-<meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, then Claude reads the lines through Western, Indian and Chinese palmistry and compares hand form with lines. The reading saves as an A4 PDF. It also has an introduction to the history of chirosophy and an interactive palm map. Marigold and black, like an ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
+<meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, then Claude reads the lines through Western, Indian and Chinese palmistry and compares hand form with lines. The reading saves as an A4 PDF. It also has an introduction to the history of chirosophy and an interactive palm map. Seal red, ink black and turmeric, with a large ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+TC:wght@700&family=Philosopher:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="design/logo/qirosophy-favicon.svg"></head><body>
 <main>
-<div class="band gold" id="top">
-  <div class="head"><h1>Qirosophy</h1><p>Photograph each palm with your fingers up and the palm filling the frame, in bright light from one side. New to this? <a href="#origins">Start with where it comes from</a>.</p></div>
+<header class="band" id="top"><img class="art" src="design/art/print-white.png" alt="">
+  <div class="brand"><svg viewBox="-5 -23 184 184" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="10.5" d="M133 106A46 46 0 1 1 41 106A46 46 0 1 1 133 106ZM54 51.1L51.2 42.4M47.2 30.1L44.7 22.5M40.8 10.3L38.6 3.6M76.2 44.9L74.7 32.8M73.2 20L71.9 9.4M70.3 -3.4L69.2 -12.6M98.8 45.1L100.3 34.9M102.1 22.1L103.3 13.2M105.1 .5L106.2 -7.3M121.9 52.3L124.3 46.3M129.1 34.3L131.4 28.7M136.2 16.8L138.3 11.5M23.9 90.3L17.2 81M9.6 70.5L3.4 62"/><path stroke-width="7" d="M132 103C111 109 90 103 83 80M42 109C72 110 85 127 78 150"/><path stroke-width="9.5" d="M42 105C78 101 97 121 111 135C121 145 130 151 143 149"/></svg>Qirosophy</div>
+  <div class="pitch"><h1>Your palm, read four ways</h1><p>Photograph both hands. Qirosophy inks the lines and pieces together one reading.</p>
+  <div class="row"><a class="btn white big" href="#capture">Read my palms</a><a href="#origins">What is chirosophy?</a></div></div></header>
+<div class="band dark" id="capture">
+  <div class="head"><h2>Your palms</h2><p>Fingers up, palm filling the frame, in bright light from one side.</p></div>
   <div id="plates"></div>
-  <div class="act"><label for="dom">I write with my<select id="dom"><option value="right">right hand</option><option value="left">left hand</option><option value="both, mixed-handed">both hands</option></select></label><button class="btn" id="go" disabled>Read my palms</button><button class="btn" id="clear" hidden>Start over</button></div>
+  <div class="act"><label for="dom">I write with my<select id="dom"><option value="right">right hand</option><option value="left">left hand</option><option value="both, mixed-handed">both hands</option></select></label><button class="btn main big" id="go" disabled>Read my palms</button><button class="btn big" id="clear" hidden>Start over</button></div>
   <p id="progress" role="status"></p><p class="note" id="hint"></p>
   <p class="note">Prints are made and kept in this browser. Photos go to Claude only when you ask for a reading, which uses your own Claude allowance.</p>
 </div>
 <div id="reading" hidden></div>
-<div class="band dark" id="origins"><h2>Chirosophy, the wisdom of the hand</h2>
-  <p class="lead">The word joins the Greek <i>cheir</i>, hand, and <i>sophia</i>, wisdom. It covers the whole study of the hand, and Qirosophy spells it with a Q.</p>
-  <h3 class="sub">Its two disciplines</h3><div class="two" id="branches"></div>
-  <h3 class="sub">Three traditions</h3><div class="three" id="schools"></div>
-  <h3 class="sub">Where it comes from</h3><dl id="history"></dl>
+<div class="band dark" id="origins"><img class="art" src="design/art/print-white.png" alt=""><h2>Chirosophy, the wisdom of the hand</h2>
+  <p class="lead">The word joins the Greek <i>cheir</i>, hand, and <i>sophia</i>, wisdom. It covers the whole study of the hand, and Qirosophy spells it with a Q.</p></div>
+<div class="band"><h2>Its two disciplines</h2><div class="two" id="branches"></div></div>
+<div class="band blush"><h2>Three traditions</h2><div class="three" id="schools"></div></div>
+<div class="band"><h2>Where it comes from</h2><dl id="history"></dl>
   <p class="aside">Dermatoglyphics, the scientific study of skin ridges, is a separate field. It does not support reading character or fate from the hand.</p></div>
-<div class="band" id="atlas"><h2>One palm, three maps</h2>
+<div class="band blush" id="atlas"><h2>One palm, three maps</h2>
   <div class="atlas"><div id="map"></div><div><div class="seg" role="group" aria-label="Map layer"><button data-layer="lines">Lines</button><button data-layer="mounts">Mounts and palaces</button></div><div class="names" id="names"></div><div id="says" aria-live="polite"></div></div></div></div>
 <div class="band gold"><h2>Form against lines</h2><p style="margin-top:12px">Chirognomy reads the shape of the hand, which changes little and stands for temperament. Chiromancy reads the lines and marks, which stand for how that temperament is used. Qirosophy reads each on its own, then compares them.</p><div class="forms" id="form"></div></div>
 <div class="band"><h2>Marks to look for</h2><div id="marks"></div></div>
