@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Qirosophy palm reading</title>
+<meta name="claude:search" content="Landing page for Qirosophy, a palm reading web app. An animated palm turns from photo to ink print to named lines as you scroll. Visitors compare Western, Indian and Chinese names for each line, change the hand between earth, air, water and fire shapes, see a sample PDF reading and launch the app. Seal red, ink black and turmeric. Also called a product page, palmistry or chiromancy app site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Photograph both palms and get one reading from Western, Indian and Chinese palmistry, line by line.">
+<meta name="theme-color" content="#ce2d19">
+<meta property="og:type" content="website"><meta property="og:title" content="Qirosophy: your palm, read four ways">
+<meta property="og:description" content="Photograph both palms and get one reading from Western, Indian and Chinese palmistry, line by line.">
+<meta property="og:url" content="https://aadvark.github.io/Qirosophy/"><meta property="og:image" content="https://aadvark.github.io/Qirosophy/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+TC:wght@700&family=Philosopher:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#how">Skip to how it works</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="-5 -23 184 184"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="10.5" d="M133 106A46 46 0 1 1 41 106A46 46 0 1 1 133 106ZM54 51.1L51.2 42.4M47.2 30.1L44.7 22.5M40.8 10.3L38.6 3.6M76.2 44.9L74.7 32.8M73.2 20L71.9 9.4M70.3 -3.4L69.2 -12.6M98.8 45.1L100.3 34.9M102.1 22.1L103.3 13.2M105.1 .5L106.2 -7.3M121.9 52.3L124.3 46.3M129.1 34.3L131.4 28.7M136.2 16.8L138.3 11.5M23.9 90.3L17.2 81M9.6 70.5L3.4 62"/><path stroke-width="7" d="M132 103C111 109 90 103 83 80M42 109C72 110 85 127 78 150"/><path stroke-width="9.5" d="M42 105C78 101 97 121 111 135C121 145 130 151 143 149"/></g></symbol></svg>
+
+<header class="bar"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Qirosophy</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#traditions">Traditions</a><a href="#pdf">The reading</a></nav>
+  <a class="btn white" data-launch href="app/">Launch<span> web app</span></a></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="tilt" aria-hidden="true"><div class="hand"><img src="img/print-white.webp" width="900" height="1200" alt=""><svg viewBox="0 0 900 1200" class="trace"></svg></div></div>
+  <div class="pitch"><h1>Your palm, read four ways</h1>
+    <p>Photograph both hands. Qirosophy inks the lines, then reads them through Western, Indian and Chinese palmistry and the shape of the hand itself.</p>
+    <div class="row"><a class="btn white big" data-launch href="app/">Launch web app</a><a class="more" href="#how">See how it works</a></div>
+    <p class="small">Runs in your browser, on a phone or a computer.</p></div>
+</section>
+
+<section class="how" id="how">
+  <div class="stage" id="stage" role="img" aria-label="A palm photo turning into an ink print, then into a print with the heart, head, life and fate lines named">
+    <div class="hand"><img class="photo" src="img/palm.webp" width="900" height="1200" alt=""><img class="print" src="img/print-white.webp" width="900" height="1200" alt=""><i class="scan"></i><svg viewBox="0 0 900 1200" class="lines"></svg></div>
+    <img class="sheet" src="img/pdf-1.webp" width="661" height="936" alt="">
+  </div>
+  <div class="steps">
+    <div class="step"><h2>Photograph both palms</h2><p>Use your camera or choose a photo. Bright light from one side brings out the creases.</p></div>
+    <div class="step"><h2>See them in ink</h2><p>Each photo becomes a black and white print with the lines and marks brought forward. This happens in your browser.</p></div>
+    <div class="step"><h2>See the lines named</h2><p>The main lines are drawn over your print, each in its own colour, so you can see exactly what is being read.</p></div>
+    <div class="step"><h2>Read the whole hand</h2><p>Every finding goes into one combined reading, followed by each line on its own, tradition by tradition.</p></div>
+  </div>
+</section>
+
+<section class="band blush" id="traditions"><div class="cols">
+  <div class="hand named"><img src="img/print-ink.webp" width="900" height="1200" alt="Ink print of a left palm" loading="lazy"><svg viewBox="0 0 900 1200" class="lines" aria-hidden="true"></svg><div class="tags"></div></div>
+  <div><h2>The same lines, three meanings</h2>
+    <p class="lead">The top line of your palm is about love in the West, long life in India and rank in China. Qirosophy keeps each tradition to its own names, its own rules and its own choice of palm.</p>
+    <div class="seg" role="group" aria-label="Tradition"><button id="t-western" aria-pressed="true">Western</button><button id="t-indian" aria-pressed="false">Indian</button><button id="t-chinese" aria-pressed="false">Chinese</button></div>
+    <div id="school" aria-live="polite"></div>
+    <div class="which"><figure id="left"><img src="img/print-ink.webp" width="900" height="1200" alt="" loading="lazy"><figcaption><b>Left palm</b><span></span></figcaption></figure><figure id="right"><img src="img/print-ink.webp" width="900" height="1200" alt="" loading="lazy"><figcaption><b>Right palm</b><span></span></figcaption></figure></div>
+  </div></div></section>
+
+<section class="band gold" id="form"><div class="cols flip">
+  <div><h2>The shape speaks too</h2>
+    <p class="lead">Chirognomy reads the form of the hand. Chiromancy reads its lines. Qirosophy reads each on its own, then tells you where they agree.</p>
+    <div class="seg" role="group" aria-label="Hand shape"><button id="s-earth" aria-pressed="true">Earth</button><button id="s-air" aria-pressed="false">Air</button><button id="s-water" aria-pressed="false">Water</button><button id="s-fire" aria-pressed="false">Fire</button></div>
+    <p id="shape" class="big-line" aria-live="polite">Square palm, short fingers</p></div>
+  <svg id="morph" viewBox="0 0 360 400" aria-hidden="true"></svg></div></section>
+
+<section class="band ink" id="pdf"><div class="cols">
+  <div class="fan" id="fan"><img src="img/pdf-3.webp" width="661" height="936" alt="Sample page explaining the heart, head and life lines in each tradition" loading="lazy"><img src="img/pdf-2.webp" width="661" height="936" alt="Sample page with the whole reading" loading="lazy"><img src="img/pdf-1.webp" width="661" height="936" alt="Sample red cover showing both palm prints" loading="lazy"></div>
+  <div><h2>A reading worth keeping</h2><p class="lead">Save it as an A4 PDF: your two prints on the cover, the whole reading, then line by line with the traditions side by side.</p>
+    <a class="btn white big" data-launch href="app/">Launch web app</a><p class="small">These pages show a made-up sample reading.</p></div></div></section>
+
+<section class="band"><h2>Marks to look for</h2><p class="lead">Small shapes carry meanings of their own. These are the Western ones, except for the fish.</p><ul class="marks" id="marks"></ul></section>
+
+<section class="band facts"><h2>Before you start</h2><div class="three">
+  <div><h3>Your photos</h3><p>Prints are made and kept in your browser.</p></div>
+  <div><h3>What you need</h3><p>Good light and a camera, or two clear photos you already have.</p></div>
+  <div><h3>What it is</h3><p>Palmistry is folklore, not science. Enjoy a reading as reflection, not as prediction or advice.</p></div></div></section>
+
+<section class="close" id="close"><svg class="mark" viewBox="-5 -23 184 184" aria-hidden="true"></svg><h2>Hold out your hand</h2><a class="btn white big" data-launch href="app/">Launch web app</a></section>
+</main>
+<footer><span>Qirosophy. From the Greek <i>cheir</i>, hand, and <i>sophia</i>, wisdom.</span><a href="https://github.com/aadvark/Qirosophy">Source on GitHub</a></footer>
+<script src="script.js"></script>
+</body></html>
