@@ -6,7 +6,7 @@
 
 **Your palm, read four ways.**
 
-[**Visit the landing page**](https://aadvark.github.io/Qirosophy/) · [**Launch the web app**](https://aadvark.github.io/Qirosophy/app/)
+[**Visit the landing page**](https://aadvark.github.io/Qirosophy/) · [**Launch the web app**](https://aadvark.github.io/Qirosophy/app/) · [**Download for Android**](https://aadvark.github.io/Qirosophy/qirosophy.apk)
 
 <a href="https://aadvark.github.io/Qirosophy/"><img src="docs/img/share.jpg" width="720" alt="Qirosophy landing page: a white palm print on red with its main lines traced in gold"></a>
 
@@ -24,6 +24,10 @@ The app is standalone. It has no account, key or server, and your photos never l
 4. **Read it.** The reading is put together on your device from prepared passages for each tradition.
 
 Once the web app has loaded, it needs no connection. Opening or reloading it does.
+
+## Android
+
+[Download the APK](https://aadvark.github.io/Qirosophy/qirosophy.apk) (version 0.9.0, Android 10 or later). It is an early test build that has not been tried on a real phone yet. Android will ask you to allow installs from your browser. It needs no internet.
 
 ## The four ways
 
@@ -68,7 +72,7 @@ python3 -m http.server 8000
 | `lore.js` | What each tradition says about lines, mounts and marks |
 | `reading.js` | Putting the reading together |
 | `pdf.js`, `pdf-fonts.js`, `jspdf.umd.min.js` | The A4 PDF, its fonts and the library that writes it |
-| `docs/` | The landing page |
+| `docs/` | The landing page and the Android download |
 | `design/` | Logo, artwork, fonts, colours and type ([design values](design/DESIGN.md)) |
 | `.github/workflows/pages.yml` | Publishes the landing page and the web app |
 
