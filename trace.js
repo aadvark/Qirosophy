@@ -70,12 +70,16 @@ const Trace = (() => {
     const along = (x, y, a) => { const i = spot(x, y); return i < 0 ? 0 : Math.min(1, an.line[i]) * (.15 + .85 * Math.cos(an.dir[i] - a) ** 2); };
     const turn = ([x, y]) => { const C = Math.cos(h.a), S = Math.sin(h.a); return Math.atan2(x * h.f * S + y * C, x * h.f * C - y * S); }; // a direction, as seen in the picture
     // 1. Shift, turn and stretch all three together to sit on this hand's creases
-    const soft = new Map(), near = (x, y) => { const k = Math.round(x * 40) * 1000 + Math.round(y * 40); let v = soft.get(k); if (v === undefined) { v = 0; for (let dx = -.075; dx <= .076; dx += .025) for (let dy = -.075; dy <= .076; dy += .025) v = Math.max(v, at(x + dx, y + dy) * (1 - Math.hypot(dx, dy) * 6)); soft.set(k, v); } return v; };
+    const soft = new Map(), near = (x, y, a) => { const n = Math.round(a * 8), k = (Math.round(x * 40) * 1000 + Math.round(y * 40)) * 100 + n; let v = soft.get(k); if (v === undefined) { v = 0; const t = turn([Math.cos(n / 8), Math.sin(n / 8)]); for (let dx = -.075; dx <= .076; dx += .025) for (let dy = -.075; dy <= .076; dy += .025) v = Math.max(v, along(x + dx, y + dy, t) * (1 - Math.hypot(dx, dy) * 6)); soft.set(k, v); } return v; };
     const ids = Object.keys(usual), warp = (q, [x, y]) => [q[0] + x * q[3] - y * q[2], q[1] + y * q[4] + x * q[2]], sd = [.1, .1, .09, .09, .09], zero = [0, 0, 0, 1, 1];
-    const score = q => { let s = 0; for (const id of ids) for (const p of usual[id].p) s += near(...warp(q, p)); return s / ids.length / 16 - q.reduce((v, x, i) => v + ((x - zero[i]) / sd[i]) ** 2, 0) * PR; };
-    let q = zero, best = score(q);
-    for (let sx = -.12; sx <= .13; sx += .06) for (let sy = -.12; sy <= .37; sy += .06) for (let t = -.12; t <= .13; t += .06) { const n = [sx, sy, t, 1, 1], v = score(n); if (v > best) { best = v; q = n; } }
-    for (const step of [.04, .02]) for (let again = true, n = 0; again && n < 12; n++) { again = false; for (let i = 0; i < 5; i++) for (const d of [step, -step]) { const c = q.slice(); c[i] += d; const v = score(c); if (v > best + 1e-6) { best = v; q = c; again = true; } } }
+    const lean = {}; for (const id of ids) lean[id] = usual[id].p.map((_, i, p) => { const s = p[Math.max(0, i - 1)], e = p[Math.min(p.length - 1, i + 1)]; return Math.atan2(e[1] - s[1], e[0] - s[0]); });
+    const score = q => { let s = 0; for (const id of ids) usual[id].p.forEach((p, i) => { s += near(...warp(q, p), lean[id][i] + q[2]); }); return s / ids.length / 16 - q.reduce((v, x, i) => v + ((x - zero[i]) / sd[i]) ** 2, 0) * PR; };
+    // Refine the few best starting places, since the first good one can be a wrong fit
+    let starts = [[score(zero), zero]];
+    for (let sx = -.12; sx <= .13; sx += .06) for (let sy = -.12; sy <= .37; sy += .06) for (let t = -.12; t <= .13; t += .06) { const n = [sx, sy, t, 1, 1]; starts.push([score(n), n]); }
+    starts = starts.sort((a, b) => b[0] - a[0]).filter((s, i, all) => !all.slice(0, i).some(o => Math.hypot(o[1][0] - s[1][0], o[1][1] - s[1][1]) < .1)).slice(0, 6);
+    let q = zero, best = -Infinity;
+    for (let [v0, c0] of starts) { for (const step of [.04, .02]) for (let again = true, n = 0; again && n < 12; n++) { again = false; for (let i = 0; i < 5; i++) for (const d of [step, -step]) { const c = c0.slice(); c[i] += d; const v = score(c); if (v > v0 + 1e-6) { v0 = v; c0 = c; again = true; } } } if (v0 > best) { best = v0; q = c0; } }
     // 2. Follow each crease near its usual place
     const out = {}, taken = [];
     for (const id of ids) {

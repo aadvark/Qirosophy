@@ -113,7 +113,7 @@ const Vision = (() => {
         const bw = img.width * q, bh = img.height * q; big.width = side ? bh : bw; big.height = side ? bw : bh;
         const g = big.getContext('2d'); g.translate(big.width / 2, big.height / 2); g.rotate(turn * Math.PI / 2); g.drawImage(img, -bw / 2, -bh / 2, bw, bh);
         const f = S * q, small = draw(big, x0 * f, y0 * f, (x1 - x0) * f, (y1 - y0) * f, 0), kx = (x1 - x0) / small.width, ky = (y1 - y0) / small.height, at = hand.at;
-        full = small; hand = { at: (x, y) => at(x0 + x * kx, y0 + y * ky) };
+        const box = [x0 / full.width, y0 / full.height, x1 / full.width, y1 / full.height]; full = small; hand = { box, at: (x, y) => at(x0 + x * kx, y0 + y * ky) };
       }
     }
     return { photo: full, hand };
