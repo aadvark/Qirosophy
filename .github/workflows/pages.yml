@@ -23,9 +23,7 @@ jobs:
         run: |
           mkdir -p _site/app
           cp -r docs/. _site/
-          cp index.html style.css ./*.js _site/app/
-          cp -r design _site/app/
-          find . -maxdepth 1 -name '*.webmanifest' -exec cp {} _site/app/ \;
+          rsync -a --exclude='.*' --exclude='*.md' --exclude=/docs --exclude=/android --exclude=/_site ./ _site/app/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
