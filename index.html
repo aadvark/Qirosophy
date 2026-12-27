@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Qirosophy</title>
-<meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, then Claude reads the lines through Western, Indian and Chinese palmistry and compares hand form with lines. It also has an introduction to the history of chirosophy and an interactive palm map. Marigold and black, like an ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
+<meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, then Claude reads the lines through Western, Indian and Chinese palmistry and compares hand form with lines. The reading saves as an A4 PDF. It also has an introduction to the history of chirosophy and an interactive palm map. Marigold and black, like an ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
@@ -22,9 +22,9 @@
 <div class="band" id="atlas"><h2>One palm, three maps</h2>
   <div class="atlas"><div id="map"></div><div><div class="seg" role="group" aria-label="Map layer"><button data-layer="lines">Lines</button><button data-layer="mounts">Mounts and palaces</button></div><div class="names" id="names"></div><div id="says" aria-live="polite"></div></div></div></div>
 <div class="band gold"><h2>Form against lines</h2><p style="margin-top:12px">Chirognomy reads the shape of the hand, which changes little and stands for temperament. Chiromancy reads the lines and marks, which stand for how that temperament is used. Qirosophy reads each on its own, then compares them.</p><div class="forms" id="form"></div></div>
-<div class="band"><h2>Marks to look for</h2><table><thead><tr><th>Mark</th><th>Western</th><th>Indian</th><th>Chinese</th></tr></thead><tbody id="marks"></tbody></table></div>
+<div class="band"><h2>Marks to look for</h2><div id="marks"></div></div>
 <div class="band dark"><p>Palmistry is a set of folk traditions, not a science. Schools differ, and there is no good evidence that palms predict events. Enjoy it as a way to reflect, and take health, money and legal questions to someone qualified.</p></div>
 </main>
 <dialog id="camera" aria-labelledby="camtitle"><h3 id="camtitle"></h3><video id="video" autoplay playsinline muted></video><div class="row"><button class="btn" id="snap">Take photo</button><button class="btn" id="nocam">Cancel</button></div></dialog>
-<script src="vision.js"></script><script src="lore.js"></script><script src="app.js"></script>
+<script src="vision.js"></script><script src="lore.js"></script><script src="pdf.js"></script><script src="app.js"></script>
 </body></html>

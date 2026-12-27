@@ -48,8 +48,8 @@ dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:150px minmax(
 .names{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 20px}.names button{min-height:44px;padding:6px 12px;border-color:var(--rule);font-size:15px}
 #says{display:grid;gap:14px}#says h3{font-size:26px}
 .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:22px}
-table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+.mk{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mk svg{width:44px;height:44px;flex:none;fill:none;stroke:var(--hott);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 dialog{border:0;padding:16px;background:#17120a;color:#fff;width:min(94vw,820px)}dialog::backdrop{background:#000b}video{width:100%;display:block;margin-block:10px;background:#000}
 @media(max-width:800px){.three,.atlas{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){#plates{grid-template-columns:minmax(0,1fr)}#plates:not(:has(.full)){grid-template-columns:repeat(2,minmax(0,1fr))}#plates:not(:has(.full)) .paper>svg{height:auto;width:100%}.two,dl div{grid-template-columns:minmax(0,1fr)}
-thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}th,td{border:0;padding:2px 0}th{font-size:19px}td::before{font-weight:700;color:var(--hott)}td:nth-child(2)::before{content:"Western: "}td:nth-child(3)::before{content:"Indian: "}td:nth-child(4)::before{content:"Chinese: "}}
+@media(max-width:620px){#plates{grid-template-columns:minmax(0,1fr)}#plates:not(:has(.full)){grid-template-columns:repeat(2,minmax(0,1fr))}#plates:not(:has(.full)) .paper>svg{height:auto;width:100%}.two,dl div{grid-template-columns:minmax(0,1fr)}}
+.gilt{background:var(--gold-text);color:#17120a;border-color:var(--gold-text)}#pdfsay{margin-top:10px}
