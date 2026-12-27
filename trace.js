@@ -51,8 +51,10 @@ const Trace = (() => {
     // Compare the outline with the average hand at every angle, both ways round
     const P = RING.map((_, i) => Array.from({ length: 120 }, (_, j) => { const q = (1 + i / 10) * r, a = j * Math.PI / 60, x = Math.round(cx + q * Math.sin(a)), y = Math.round(cy - q * Math.cos(a)); return x < 0 || y < 0 || x >= w || y >= h ? -1 : m[y * w + x]; }));
     const fit = flip => { let best = { e: Infinity }; for (let s = -59; s <= 60; s++) { let e = 0, n = 0; for (let i = 0; i < P.length; i++) for (let j = 0; j < 120; j++) { const v = P[i][j]; if (v < 0) continue; let t = (j - s + 240) % 120; if (flip) t = (120 - t) % 120; e += (RING[i][t] / 9 - v) ** 2; n++; } e = e / Math.max(1, n) + Math.abs(s) / 60 * .05; if (e < best.e) best = { e, a: s * Math.PI / 60 }; } return best; };
-    const R = fit(false), L = fit(true), looks = R.e < L.e ? 'right' : 'left', use = (side || looks) === 'right' ? R : L;
-    return frame({ c: [cx * k, cy * k], r: r * k, a: use.a, f: (side || looks) === 'right' ? -1 : 1, off: use.e, looks: Math.abs(R.e - L.e) > .02 ? looks : null });
+    // Trust the outline over the label when it is clear: the photo may be in the
+    // wrong place, or mirrored by a front camera.
+    const R = fit(false), L = fit(true), looks = Math.abs(R.e - L.e) > .02 ? (R.e < L.e ? 'right' : 'left') : null, is = looks || side || (R.e < L.e ? 'right' : 'left'), use = is === 'right' ? R : L;
+    return frame({ c: [cx * k, cy * k], r: r * k, a: use.a, f: is === 'right' ? -1 : 1, off: use.e, looks });
   }
   // Moves between the hand's frame and the picture
   function frame(o) { const C = Math.cos(o.a), S = Math.sin(o.a); o.to = ([x, y]) => [o.c[0] + o.r * (x * o.f * C - y * S), o.c[1] + o.r * (x * o.f * S + y * C)]; o.from = ([X, Y]) => { const u = (X - o.c[0]) / o.r, v = (Y - o.c[1]) / o.r; return [(u * C + v * S) * o.f, v * C - u * S]; }; return o; }

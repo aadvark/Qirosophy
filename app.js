@@ -53,7 +53,7 @@ async function develop(side) {
   h.an = Vision.analyse(h.prep); h.frame = null;
   const soft = h.an.contrast < .006;
   if (!h.obs) findLines(side);
-  $('st-' + side).textContent = h.cut && !h.prep.hand ? 'The hand blends into the background, so the whole photo is used. A plain, contrasting background helps.' : soft ? 'The creases are faint here. Light from one side and a slightly cupped palm bring them out.' : h.obs.unsure ? 'The outline of this hand was hard to follow. Check the lines below, or try a plain background with your fingers apart.' : h.obs.looks && h.obs.looks !== side ? `This looks like a ${h.obs.looks} hand. If the photos are swapped, retake them.` : '';
+  $('st-' + side).textContent = h.cut && !h.prep.hand ? 'The hand blends into the background, so the whole photo is used. A plain, contrasting background helps.' : soft ? 'The creases are faint here. Light from one side and a slightly cupped palm bring them out.' : h.obs.unsure ? 'The outline of this hand was hard to follow. Check the lines below, or try a plain background with your fingers apart.' : h.obs.looks && h.obs.looks !== side ? `This looks like a ${h.obs.looks} hand. If the photos are swapped, retake them. If your camera mirrors its pictures, carry on.` : '';
   show(side);
 }
 
