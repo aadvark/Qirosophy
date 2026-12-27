@@ -12,7 +12,18 @@
 
 </div>
 
-Photograph each palm, and Qirosophy turns it into a black and white print with the lines and marks emphasised. It then reads the palm and pieces the findings together into one reading, which you can save as an A4 PDF.
+Photograph each palm, and Qirosophy turns it into a black and white print with the lines and marks emphasised. It then pieces the findings together into one reading, which you can save as an A4 PDF.
+
+The app is standalone. It has no account, key or server, and your photos never leave your device.
+
+## How it works
+
+1. **Photograph both palms**, or choose two photos.
+2. **Check the lines.** Qirosophy looks for the heart, head and life lines. You can redraw or remove them, and add other lines and marks you can see.
+3. **Describe your hand**, if you like: palm shape, finger length and the fullest part of the palm.
+4. **Read it.** The reading is put together on your device from prepared passages for each tradition.
+
+Once the web app has loaded, it needs no connection. Opening or reloading it does.
 
 ## The four ways
 
@@ -30,6 +41,8 @@ Each tradition keeps its own rule for which palm it reads:
 | Western | Both palms | Both palms |
 | Indian | Right | Left |
 | Chinese | Left | Right |
+
+If you don't say which to use, you get the Western reading only.
 
 ## Run it on your computer
 
@@ -50,11 +63,13 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html`, `style.css` | The web app's page and look |
 | `app.js` | Capture, reading and palm map |
-| `vision.js` | The black and white print and line detection |
+| `vision.js` | The black and white print |
+| `trace.js` | Finding the heart, head and life lines |
 | `lore.js` | What each tradition says about lines, mounts and marks |
-| `pdf.js`, `pdf-fonts.js` | The A4 PDF and its fonts |
+| `reading.js` | Putting the reading together |
+| `pdf.js`, `pdf-fonts.js`, `jspdf.umd.min.js` | The A4 PDF, its fonts and the library that writes it |
 | `docs/` | The landing page |
-| `design/` | Logo, artwork, colours and type ([design values](design/DESIGN.md)) |
+| `design/` | Logo, artwork, fonts, colours and type ([design values](design/DESIGN.md)) |
 | `.github/workflows/pages.yml` | Publishes the landing page and the web app |
 
 ## Publishing
