@@ -3,11 +3,12 @@
 <meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, finds the heart, head and life lines, lets you correct them or add others, and reads them through Western, Indian and Chinese palmistry. It works entirely on your device. The reading saves as an A4 PDF. It also has an introduction to the history of chirosophy and an interactive palm map. Seal red, ink black and turmeric, with a large ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css"><link rel="icon" href="design/logo/qirosophy-favicon.svg"></head><body>
+<nav class="bar" aria-label="Sections"><div class="brand"><svg viewBox="-5 -23 184 184" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="10.5" d="M133 106A46 46 0 1 1 41 106A46 46 0 1 1 133 106ZM54 51.1L51.2 42.4M47.2 30.1L44.7 22.5M40.8 10.3L38.6 3.6M76.2 44.9L74.7 32.8M73.2 20L71.9 9.4M70.3 -3.4L69.2 -12.6M98.8 45.1L100.3 34.9M102.1 22.1L103.3 13.2M105.1 .5L106.2 -7.3M121.9 52.3L124.3 46.3M129.1 34.3L131.4 28.7M136.2 16.8L138.3 11.5M23.9 90.3L17.2 81M9.6 70.5L3.4 62"/><path stroke-width="7" d="M132 103C111 109 90 103 83 80M42 109C72 110 85 127 78 150"/><path stroke-width="9.5" d="M42 105C78 101 97 121 111 135C121 145 130 151 143 149"/></svg>Qirosophy</div><div class="tabs"><a href="#reader" data-view="reader" aria-current="page">Reading</a><a href="#interpretation" data-view="interpretation">Interpretation</a><a href="#origins" data-view="origins">Origins</a></div></nav>
 <main>
+<section id="view-reader" aria-label="Reading" tabindex="-1">
 <header class="band" id="top"><img class="art" src="design/art/print-white.png" alt="">
-  <div class="brand"><svg viewBox="-5 -23 184 184" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="10.5" d="M133 106A46 46 0 1 1 41 106A46 46 0 1 1 133 106ZM54 51.1L51.2 42.4M47.2 30.1L44.7 22.5M40.8 10.3L38.6 3.6M76.2 44.9L74.7 32.8M73.2 20L71.9 9.4M70.3 -3.4L69.2 -12.6M98.8 45.1L100.3 34.9M102.1 22.1L103.3 13.2M105.1 .5L106.2 -7.3M121.9 52.3L124.3 46.3M129.1 34.3L131.4 28.7M136.2 16.8L138.3 11.5M23.9 90.3L17.2 81M9.6 70.5L3.4 62"/><path stroke-width="7" d="M132 103C111 109 90 103 83 80M42 109C72 110 85 127 78 150"/><path stroke-width="9.5" d="M42 105C78 101 97 121 111 135C121 145 130 151 143 149"/></svg>Qirosophy</div>
   <div class="pitch"><h1>Your palm, read four ways</h1><p>Photograph both hands. Qirosophy inks the lines and pieces together one reading.</p>
-  <div class="row"><a class="btn white big" href="#capture">Read my palms</a><a href="#origins">What is chirosophy?</a></div></div></header>
+  <div class="row"><a class="btn white big" href="#capture">Read my palms</a><a href="#origins" data-view="origins">What is chirosophy?</a></div></div></header>
 <div class="band dark" id="capture">
   <div class="head"><h2>Your palms</h2><p>Fingers up, palm filling the frame, in bright light from one side.</p></div>
   <div id="plates"></div>
@@ -16,7 +17,12 @@
   <p id="progress" role="status"></p><p class="note" id="hint"></p>
   <p class="note">Everything happens on this device. Your photos are never sent anywhere, and no account or connection is needed.</p>
 </div>
+</section>
+<section id="view-interpretation" aria-label="Interpretation" tabindex="-1" hidden>
 <div id="reading" hidden></div>
+<div class="band gold" id="noread"><h2>Your interpretation</h2><p>Nothing to interpret yet. Photograph your palms on the Reading screen, check the lines, then tap Read my palms.</p><a class="btn main big" href="#reader" data-view="reader">Go to Reading</a></div>
+</section>
+<section id="view-origins" aria-label="Origins" tabindex="-1" hidden>
 <div class="band dark" id="origins"><img class="art" src="design/art/print-white.png" alt=""><h2>Chirosophy, the wisdom of the hand</h2>
   <p class="lead">The word joins the Greek <i>cheir</i>, hand, and <i>sophia</i>, wisdom. It covers the whole study of the hand, and Qirosophy spells it with a Q.</p></div>
 <div class="band"><h2>Its two disciplines</h2><div class="two" id="branches"></div></div>
@@ -28,7 +34,9 @@
   <p class="aside" style="margin-top:24px">Indian entries follow the <a href="https://www.wisdomlib.org/hinduism/book/the-garuda-purana-dutt/d/doc122545.html">Garuda Purana</a> and the texts surveyed in <a href="https://www.indica.today/long-reads/panilekha-how-early-india-read-the-hand/">this study</a>. Chinese entries follow the <a href="https://www.quanxue.cn/qt_mingxiang/mayixf/mayixf07.html">Mayi Xiangfa 麻衣相法</a>, with the <a href="https://www.shenjige.cn/details/VCVULZedj.html">eight palaces</a> as commonly taught.</p></div>
 <div class="band gold"><h2>Form against lines</h2><p style="margin-top:12px">Chirognomy reads the shape of the hand, which changes little and stands for temperament. Chiromancy reads the lines and marks, which stand for how that temperament is used. Qirosophy reads each on its own, then compares them.</p><div class="forms" id="form"></div></div>
 <div class="band"><h2>Marks to look for</h2><div id="marks"></div></div>
-<div class="band dark"><p>Palmistry is a set of folk traditions, not a science. Schools differ, and there is no good evidence that palms predict events. Enjoy it as a way to reflect, and take health, money and legal questions to someone qualified.</p></div>
+<div class="band"><a class="btn main big" href="#reader" data-view="reader">Go to Reading</a></div>
+</section>
+<div class="band dark" id="caveat"><p>Palmistry is a set of folk traditions, not a science. Schools differ, and there is no good evidence that palms predict events. Enjoy it as a way to reflect, and take health, money and legal questions to someone qualified.</p></div>
 </main>
 <dialog id="camera" aria-labelledby="camtitle"><h3 id="camtitle"></h3><video id="video" autoplay playsinline muted></video><div class="row"><button class="btn" id="snap">Take photo</button><button class="btn" id="nocam">Cancel</button></div></dialog>
 <script src="vision.js"></script><script src="trace.js"></script><script src="lore.js"></script><script src="reading.js"></script><script src="pdf.js"></script><script src="app.js"></script>

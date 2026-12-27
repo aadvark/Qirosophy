@@ -223,7 +223,7 @@ $('go').onclick = () => {
   if (!got.some(s => Object.keys(seen[s].lines).length)) { $('progress').textContent = 'Add at least one line above, and the reading can begin.'; return; }
   $('progress').textContent = '';
   reading = { ...Reading.make({ hands: seen, rules, on, form: { palm: $('palm').value, fingers: $('fingers').value, mount: $('mount').value } }), at: Date.now(), hand: $('dom').value, palms: Object.fromEntries(on.map(([t]) => [t, rules[t].label])) };
-  renderReading(); refresh(); store(); $('reading').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  renderReading(); refresh(); store(); scrolled.interpretation = 0; goTo('interpretation');
 };
 
 function refresh() {
@@ -283,4 +283,21 @@ refresh();
 // through an ordinary download on a plain website.
 const link = { save: async ({ filename, data }) => { const a = document.createElement('a'), u = URL.createObjectURL(data); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); } };
 (window.claude?.use ? Promise.resolve(window.claude.use('downloads')).catch(() => null) : Promise.resolve(link)).then(d => { downloads = d; looked = true; offerPdf(); for (const s of SIDES) if (hands[s].an) show(s); });
+
+// Three screens. Each keeps its own scroll position, and Back moves between them.
+const VIEWS = ['reader', 'interpretation', 'origins'], scrolled = {}; let view = 'reader';
+const viewOf = () => VIEWS.find(v => location.hash === '#' + v) || 'reader';
+function showView(v) {
+  if (v === view) return; scrolled[view] = scrollY; view = v;
+  for (const id of VIEWS) $('view-' + id).hidden = id !== v;
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.view === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo({ top: scrolled[v] || 0, behavior: 'instant' });
+}
+function goTo(v) {
+  if (v === view) return scrollTo({ top: 0 });
+  showView(v); $('view-' + v).focus({ preventScroll: true });
+  try { history.pushState(null, '', '#' + v); } catch { /* some hosts do not allow it; the screens still switch */ }
+}
+document.querySelectorAll('a[data-view]').forEach(a => a.onclick = e => { e.preventDefault(); goTo(a.dataset.view); });
+addEventListener('popstate', () => showView(viewOf())); showView(viewOf());
 }
