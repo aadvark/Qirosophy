@@ -235,6 +235,9 @@ function map() {
 $('atlas').addEventListener('click', e => { const b = e.target.closest('[data-id],[data-layer]'); if (!b) return; if (b.dataset.layer) { layer = b.dataset.layer; pick = layer === 'lines' ? 'heart' : 'venus'; } else pick = b.dataset.id; const had = document.activeElement?.dataset?.id; map(); if (had) $('names').querySelector(`[data-id="${pick}"]`)?.focus(); });
 $('marks').innerHTML = MARKS.map(m => `<tr>${m.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('');
 $('form').innerHTML = FORM.map(f => `<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+$('branches').innerHTML = BRANCHES.map(b => `<div><h3>${b[0]}</h3><b>${b[1]}</b><p>${b[2]}</p></div>`).join('');
+$('schools').innerHTML = SCHOOLS.map(b => `<div><h3>${b[0]}</h3><b>${b[1]}</b><p>${b[2]}</p></div>`).join('');
+$('history').innerHTML = ORIGINS.map(o => `<div><dt>${o[0]}</dt><dd>${o[1]}</dd></div>`).join('');
 map();
 
 /* Start: bring back what was here before a reload */

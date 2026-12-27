@@ -72,3 +72,23 @@ const FORM = [
   ['Finger lengths and spacing', 'A longer index finger reads as leadership, a longer ring finger as risk and flair. Wide gaps read as independence.'],
   ['Mounts', 'Which pads are full and which are flat shows where energy gathers.'],
 ];
+
+// The introduction: where hand reading comes from.
+const ORIGINS = [
+  ['Antiquity', 'Reading signs in the hand appears across Asia, the Near East and the Mediterranean. No single birthplace is proven. Greek writers knew of it, and later treatises borrowed Aristotle\'s name without good evidence.'],
+  ['India', 'Palm reading, Hasta Samudrika, is one branch of Samudrika Shastra, the Sanskrit study of bodily features. A major early work, the Samudrika-tilaka, was completed around 1175. Many other texts are undated.'],
+  ['China', 'Hand reading, shǒu xiàng 手相, grew as part of xiàng shù 相術, the wider art of reading face and body. Tradition places its roots in the Zhou dynasty, though firm early dates are hard to pin down.'],
+  ['Mid-1100s', 'The oldest surviving palm reading text in Western Europe is copied into the Eadwine Psalter in England. Early European chiromancy drew on Arabic learning.'],
+  ['About 1470', 'Johannes Hartlieb\'s Die Kunst Ciromantia is printed at Augsburg, among the earliest printed books on the subject. In the next century the Church moves to suppress palm reading.'],
+  ['1839', 'Casimir d\'Arpentigny publishes La Chirognomie, which sorts hands into types by their shape and starts the modern revival.'],
+  ['1880s', 'Edward Heron-Allen\'s Manual of Cheirosophy joins the "twin sciences" of chirognomy and chiromancy under one word. A Chirological Society follows in London in 1889.'],
+];
+const BRANCHES = [
+  ['Chirognomy', 'The form of the hand', 'Shape of the palm, fingers, thumb and mounts. Read as temperament: what you are made of.'],
+  ['Chiromancy', 'The lines of the hand', 'Creases and marks such as crosses, stars and islands. Read as how that temperament is lived.'],
+];
+const SCHOOLS = [
+  ['Western', 'Modern palmistry', 'Names lines and mounts after classical planets and leans toward character more than prophecy.'],
+  ['Indian', 'Hastarekha, Samudrika Shastra', 'Sits beside Jyotish astrology. Gives great weight to auspicious signs such as the fish, conch and lotus.'],
+  ['Chinese', 'Shǒu xiàng 手相', 'Reads the three main lines as heaven, human and earth, and lays the eight trigrams over the palm as palaces.'],
+];
