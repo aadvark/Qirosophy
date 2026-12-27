@@ -12,7 +12,8 @@
 <div class="band dark" id="capture">
   <div class="head"><h2>Your palms</h2><p>Fingers up, palm filling the frame, in bright light from one side.</p></div>
   <div id="plates"></div>
-  <div class="act"><label for="dom">I write with my<select id="dom"><option value="right">right hand</option><option value="left">left hand</option><option value="both, mixed-handed">both hands</option></select></label><button class="btn main big" id="go" disabled>Read my palms</button><button class="btn big" id="clear" hidden>Start over</button></div>
+  <div class="act"><label for="dom">I write with my<select id="dom"><option value="right">right hand</option><option value="left">left hand</option><option value="both, mixed-handed">both hands</option></select></label><label for="as">Read me as<select id="as"><option value="">skip this</option><option value="man">a man</option><option value="woman">a woman</option></select></label><button class="btn main big" id="go" disabled>Read my palms</button><button class="btn big" id="clear" hidden>Start over</button></div>
+  <div id="rules" aria-live="polite"></div>
   <p id="progress" role="status"></p><p class="note" id="hint"></p>
   <p class="note">Prints are made and kept in this browser. Photos go to Claude only when you ask for a reading, which uses your own Claude allowance.</p>
 </div>

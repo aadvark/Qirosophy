@@ -89,7 +89,26 @@ const BRANCHES = [
   ['Chiromancy', 'The lines of the hand', 'Creases and marks such as crosses, stars and islands. Read as how that temperament is lived.'],
 ];
 const SCHOOLS = [
-  ['Western', 'Modern palmistry', 'Names lines and mounts after classical planets and leans toward character more than prophecy.'],
-  ['Indian', 'Hastarekha, Samudrika Shastra', 'Sits beside Jyotish astrology. Gives great weight to auspicious signs such as the fish, conch and lotus.'],
-  ['Chinese', 'Shǒu xiàng 手相', 'Reads the three main lines as heaven, human and earth, and lays the eight trigrams over the palm as palaces.'],
+  ['Western', 'Modern palmistry', 'Names lines and mounts after classical planets and leans toward character more than prophecy. Reads both palms, with the writing hand showing what you have made of yourself.'],
+  ['Indian', 'Hastarekha, Samudrika Shastra', 'Sits beside Jyotish astrology. Gives great weight to auspicious signs such as the fish, conch and lotus. Traditionally reads the right palm for a man and the left for a woman.'],
+  ['Chinese', 'Shǒu xiàng 手相', 'Reads the three main lines as heaven, human and earth, and lays the eight trigrams over the palm as palaces. Traditionally reads the left palm for a man and the right for a woman.'],
 ];
+
+// Which palm each tradition reads. hand: right, left or both (the writing hand).
+// as: man, woman or '' when the person skips the question.
+// lead is read first; other is background. equal means both count the same.
+const other = s => s === 'left' ? 'right' : 'left';
+function handRules(hand, as) {
+  const both = hand !== 'left' && hand !== 'right', writes = both ? 'right' : hand;
+  return {
+    western: both
+      ? { lead: 'right', other: 'left', equal: true, why: 'Western palmistry reads both palms. With no single writing hand, they count equally: the left for what you started with, the right for what you have made.' }
+      : { lead: writes, other: other(writes), equal: true, why: `Western palmistry reads both palms: the ${writes}, your writing hand, for what you have made of yourself, and the ${other(writes)} for what you started with.` },
+    indian: as
+      ? { lead: as === 'man' ? 'right' : 'left', other: as === 'man' ? 'left' : 'right', why: `Traditional Indian palmistry reads the ${as === 'man' ? 'right palm for a man' : 'left palm for a woman'}. The other palm stands for what is past.` }
+      : { lead: writes, other: other(writes), why: `Modern Indian readers read the active hand${both ? ', usually the right' : ', the one you write with'}, whoever you are. The other palm stands for what you inherited.` },
+    chinese: as
+      ? { lead: as === 'man' ? 'left' : 'right', other: as === 'man' ? 'right' : 'left', why: `Traditional Chinese palmistry reads the ${as === 'man' ? 'left palm for a man' : 'right palm for a woman'} (nán zuǒ nǚ yòu 男左女右). The other palm gives background.` }
+      : { lead: 'right', other: 'left', equal: true, why: 'Modern Chinese readers read both palms, whoever you are: the left for what is inborn, the right for what is acquired.' },
+  };
+}

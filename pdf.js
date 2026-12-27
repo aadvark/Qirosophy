@@ -75,7 +75,7 @@ const ReadingPDF = (() => {
       doc.setFillColor(color).roundedRect(M, y, W - 2 * M, 1.6, .8, .8, 'F'); y += 5;
       y = block([clean(it.title)], M, y, 'title', 16, 8, LOOK.ink);
       y = block(seen, M, y, 'body', 11, 5.7, LOOK.soft) + 3;
-      T.forEach(([, name], i) => { put(name, M + i * (col + g), y + 3.6, 'bold', 10.5, LOOK.red); block(cols[i], M + i * (col + g), y + 5.5, 'body', 10, 5.1, LOOK.ink); });
+      T.forEach(([, name], i) => { put(clean(r.palms ? `${name}, ${r.palms[T[i][0]]}` : name), M + i * (col + g), y + 3.6, 'bold', 10.5, LOOK.red); block(cols[i], M + i * (col + g), y + 5.5, 'body', 10, 5.1, LOOK.ink); });
       y += 5.5 + ch + 3; doc.setFillColor(LOOK.blush).roundedRect(M, y, W - 2 * M, tog.length * 5.7 + 7, 5, 5, 'F'); y = block(tog, M + 6, y + 3.2, 'bold', 11, 5.7, LOOK.ink) + 13;
     }
 
