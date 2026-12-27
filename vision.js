@@ -166,7 +166,7 @@ const Vision = (() => {
     pick.sort((a, b) => a - b); const top = pick[pick.length * .96 | 0] || 1e-4;
     for (let i = 0; i < N; i++) L[i] = Math.min(1.5, L[i] / Math.min(.022, Math.max(top, .004)));
     const line = blur(L, w, h, .8);
-    return { w, h, flat, line, mask, contrast: top };
+    return { w, h, flat, line, dir: T, mask, contrast: top };
   }
 
   // Step 3: paint. detail runs 0 (main creases only) to 1 (every fine line).

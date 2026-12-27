@@ -5,7 +5,7 @@ const ReadingPDF = (() => {
   const han = c => /[\u2e80-\u9fff\uf900-\ufaff]/.test(c);
 
   const load = src => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)?.dataset.done) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.done = 1; ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
-  const ready = () => Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), load('pdf-fonts.js')]);
+  const ready = () => Promise.all([load('jspdf.umd.min.js'), load('pdf-fonts.js')]);
 
   async function make({ reading: r, palms, hand, date }) {
     await ready();
