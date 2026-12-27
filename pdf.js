@@ -5,13 +5,14 @@ const ReadingPDF = (() => {
   const han = c => /[\u2e80-\u9fff\uf900-\ufaff]/.test(c);
 
   const load = src => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)?.dataset.done) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.done = 1; ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
-  const ready = () => Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), load('pdf-fonts.js')]);
+  const ready = () => Promise.all([load('jspdf.umd.min.js'), load('pdf-fonts.js')]);
 
   async function make({ reading: r, palms, hand, date }) {
     await ready();
     const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
     for (const k of ['body', 'bold', 'title', 'han']) { doc.addFileToVFS(k + '.ttf', PDF_FONTS[k]); doc.addFont(k + '.ttf', k, 'normal'); }
     doc.setProperties({ title: `Qirosophy: ${r.headline}`, creator: 'Qirosophy' });
+    const T = [['western', 'Western'], ['indian', 'Indian'], ['chinese', 'Chinese']].filter(([t]) => !r.palms || r.palms[t]), names = T.map(t => t[1]);
     let y = M;
 
     // Text: plain characters in the chosen font, Chinese ones in the serif
@@ -48,7 +49,7 @@ const ReadingPDF = (() => {
       put(`${p.side === 'left' ? 'Left' : 'Right'} palm`, x + pad, top + pad + 5, 'title', 15, LOOK.ink);
       doc.addImage(p.canvas.toDataURL('image/jpeg', .92), 'JPEG', x + (cw - w) / 2, top + pad + 9 + (boxH - 2 * pad - 9 - h) / 2, w, h);
     });
-    put(`A reading in Western, Indian and Chinese palmistry`, M, foot + 6, 'bold', 12, LOOK.white);
+    put(`A reading in ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]} palmistry`, M, foot + 6, 'bold', 12, LOOK.white);
     put(clean(`${date}. Writes with: ${hand}.`), M, foot + 12.5, 'body', 12, LOOK.white);
 
     // The whole reading
@@ -67,7 +68,7 @@ const ReadingPDF = (() => {
 
     // Line by line: three traditions side by side, never split over a page
     page(); heading('Line by line');
-    const g = 7, col = (W - 2 * M - 2 * g) / 3, T = [['western', 'Western'], ['indian', 'Indian'], ['chinese', 'Chinese']];
+    const g = 7, col = (W - 2 * M - (T.length - 1) * g) / T.length;
     for (const it of r.items) {
       const seen = wrap(it.seen, W - 2 * M, 'body', 11), cols = T.map(([k]) => wrap(it[k], col, 'body', 10)), tog = wrap(it.together, W - 2 * M - 12, 'bold', 11), ch = Math.max(...cols.map(c => c.length)) * 5.1;
       const color = LINES.find(l => l.id === it.id)?.color || LOOK.ink;

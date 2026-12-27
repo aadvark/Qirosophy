@@ -1,4 +1,8 @@
 /* Colours, type and shapes follow design/DESIGN.md */
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(design/fonts/mukta-400.woff2) format("woff2")}
+@font-face{font-family:Mukta;font-weight:600 700;font-display:swap;src:url(design/fonts/mukta-700.woff2) format("woff2")}
+@font-face{font-family:Philosopher;font-weight:700;font-display:swap;src:url(design/fonts/philosopher-700.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif TC";font-weight:400 700;font-display:swap;src:url(design/fonts/noto-serif-tc-700.woff2) format("woff2")}
 :root{color-scheme:light dark;--red:#ce2d19;--deep:#1b1416;--gold:#f6b42c;
 --bg:light-dark(#fff,#1b1416);--ink:light-dark(#1b1416,#fdf4f1);--blush:light-dark(#fbe3dc,#38262a);--rule:light-dark(#e9cfc7,#59403f);--rule2:light-dark(#dda99c,#7a5550);--accent:light-dark(#ce2d19,#ff8d78);--accent2:light-dark(#a8200e,#ff9d8a);--soft:light-dark(#5e4c4a,#d9c3bd);--on-bg:light-dark(#1b1416,#fff);--on-ink:light-dark(#fff,#1b1416);--palm:#fff;--edge:#1b1416;--hot:#ce2d19;
 --title:Philosopher,"Noto Serif TC",Georgia,serif;--text:Mukta,"Noto Serif TC",system-ui,sans-serif}
@@ -75,3 +79,11 @@ dialog{border:0;border-radius:20px;padding:18px;background:#1b1416;color:#fff;wi
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:22px}#rules h4{color:var(--gold)}#rules p{font-size:16px;color:#e8d6d1}#rules b{display:block;color:#fff;font:700 21px/1.2 var(--title);margin-bottom:4px}
 @media(max-width:800px){#rules{grid-template-columns:minmax(0,1fr)}}
+.aside a{color:var(--accent2)}
+.three>div:only-child{grid-column:1/-1}
+.fix h4{color:var(--red)}.fix p{font-size:16px}.fix .chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
+.chips button{font:600 15px/1.2 var(--text);min-height:44px;padding:6px 12px;border-radius:22px;border:2px solid #dda99c;background:none;color:#1b1416;cursor:pointer}.chips .on{border-color:var(--c)}.chips .on::before{content:"";display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:2px}.chips [aria-pressed=true]{background:#1b1416;color:#fff;border-color:#1b1416}
+.pickmark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}.pickmark select{font-size:16px;min-height:44px;padding:6px 12px}
+.drawing{touch-action:none;cursor:crosshair;outline:3px solid var(--gold);outline-offset:3px}.pic .ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.drawing .over{opacity:.45;pointer-events:none}
+.act label{min-width:0}.act select{max-width:100%}
+@media(max-width:620px){.act #go{flex:1 0 100%;order:1}.act #clear{order:2}.act label{flex:1 1 auto}.act select{width:100%}}

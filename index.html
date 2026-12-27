@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Qirosophy</title>
-<meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, then Claude reads the lines through Western, Indian and Chinese palmistry and compares hand form with lines. The reading saves as an A4 PDF. It also has an introduction to the history of chirosophy and an interactive palm map. Seal red, ink black and turmeric, with a large ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
+<meta name="claude:search" content="Qirosophy is a palm reading app. You photograph your left and right palms, it turns each into a black and white print with the creases and marks emphasised, finds the heart, head and life lines, lets you correct them or add others, and reads them through Western, Indian and Chinese palmistry. It works entirely on your device. The reading saves as an A4 PDF. It also has an introduction to the history of chirosophy and an interactive palm map. Seal red, ink black and turmeric, with a large ink palm print. Also called palmistry, chiromancy, hand reading or fortune telling.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+TC:wght@700&family=Philosopher:wght@700&display=swap">
 <link rel="stylesheet" href="style.css"><link rel="icon" href="design/logo/qirosophy-favicon.svg"></head><body>
 <main>
 <header class="band" id="top"><img class="art" src="design/art/print-white.png" alt="">
@@ -12,10 +11,10 @@
 <div class="band dark" id="capture">
   <div class="head"><h2>Your palms</h2><p>Fingers up, palm filling the frame, in bright light from one side.</p></div>
   <div id="plates"></div>
-  <div class="act"><label for="dom">I write with my<select id="dom"><option value="right">right hand</option><option value="left">left hand</option><option value="both, mixed-handed">both hands</option></select></label><label for="as">Read me as<select id="as"><option value="">skip this</option><option value="man">a man</option><option value="woman">a woman</option></select></label><button class="btn main big" id="go" disabled>Read my palms</button><button class="btn big" id="clear" hidden>Start over</button></div>
+  <div class="act"><label for="dom">I write with my<select id="dom"><option value="right">right hand</option><option value="left">left hand</option><option value="both, mixed-handed">both hands</option></select></label><label for="as">Read me as<select id="as"><option value="">choose</option><option value="man">a man</option><option value="woman">a woman</option></select></label><label for="palm">My palm is<select id="palm"><option value="">not sure</option><option value="square">about square</option><option value="long">longer than wide</option></select></label><label for="fingers">My fingers are<select id="fingers"><option value="">not sure</option><option value="short">shorter than my palm</option><option value="long">about as long as my palm</option></select></label><label for="mount">Fullest part of my palm<select id="mount"></select></label><button class="btn main big" id="go" disabled>Read my palms</button><button class="btn big" id="clear" hidden>Start over</button></div>
   <div id="rules" aria-live="polite"></div>
   <p id="progress" role="status"></p><p class="note" id="hint"></p>
-  <p class="note">Prints are made and kept in this browser. Photos go to Claude only when you ask for a reading, which uses your own Claude allowance.</p>
+  <p class="note">Everything happens on this device. Your photos are never sent anywhere, and no account or connection is needed.</p>
 </div>
 <div id="reading" hidden></div>
 <div class="band dark" id="origins"><img class="art" src="design/art/print-white.png" alt=""><h2>Chirosophy, the wisdom of the hand</h2>
@@ -25,11 +24,12 @@
 <div class="band"><h2>Where it comes from</h2><dl id="history"></dl>
   <p class="aside">Dermatoglyphics, the scientific study of skin ridges, is a separate field. It does not support reading character or fate from the hand.</p></div>
 <div class="band blush" id="atlas"><h2>One palm, three maps</h2>
-  <div class="atlas"><div id="map"></div><div><div class="seg" role="group" aria-label="Map layer"><button data-layer="lines">Lines</button><button data-layer="mounts">Mounts and palaces</button></div><div class="names" id="names"></div><div id="says" aria-live="polite"></div></div></div></div>
+  <div class="atlas"><div id="map"></div><div><div class="seg" role="group" aria-label="Map layer"><button data-layer="lines">Lines</button><button data-layer="mounts">Mounts and palaces</button></div><div class="names" id="names"></div><div id="says" aria-live="polite"></div></div></div>
+  <p class="aside" style="margin-top:24px">Indian entries follow the <a href="https://www.wisdomlib.org/hinduism/book/the-garuda-purana-dutt/d/doc122545.html">Garuda Purana</a> and the texts surveyed in <a href="https://www.indica.today/long-reads/panilekha-how-early-india-read-the-hand/">this study</a>. Chinese entries follow the <a href="https://www.quanxue.cn/qt_mingxiang/mayixf/mayixf07.html">Mayi Xiangfa 麻衣相法</a>, with the <a href="https://www.shenjige.cn/details/VCVULZedj.html">eight palaces</a> as commonly taught.</p></div>
 <div class="band gold"><h2>Form against lines</h2><p style="margin-top:12px">Chirognomy reads the shape of the hand, which changes little and stands for temperament. Chiromancy reads the lines and marks, which stand for how that temperament is used. Qirosophy reads each on its own, then compares them.</p><div class="forms" id="form"></div></div>
 <div class="band"><h2>Marks to look for</h2><div id="marks"></div></div>
 <div class="band dark"><p>Palmistry is a set of folk traditions, not a science. Schools differ, and there is no good evidence that palms predict events. Enjoy it as a way to reflect, and take health, money and legal questions to someone qualified.</p></div>
 </main>
 <dialog id="camera" aria-labelledby="camtitle"><h3 id="camtitle"></h3><video id="video" autoplay playsinline muted></video><div class="row"><button class="btn" id="snap">Take photo</button><button class="btn" id="nocam">Cancel</button></div></dialog>
-<script src="vision.js"></script><script src="lore.js"></script><script src="pdf.js"></script><script src="app.js"></script>
+<script src="vision.js"></script><script src="trace.js"></script><script src="lore.js"></script><script src="reading.js"></script><script src="pdf.js"></script><script src="app.js"></script>
 </body></html>
