@@ -27,7 +27,7 @@ Once the web app has loaded, it needs no connection. Opening or reloading it doe
 
 ## Android
 
-[Download the APK](https://aadvark.github.io/Qirosophy/qirosophy.apk) (version 0.9.0, Android 10 or later). It is an early test build that has not been tried on a real phone yet. Android will ask you to allow installs from your browser. It needs no internet.
+[Download the APK](https://aadvark.github.io/Qirosophy/qirosophy.apk) (version 0.9.1, Android 10 or later). It is an early test build that has not been tried on a real phone yet. Android will ask you to allow installs from your browser. It needs no internet.
 
 ## The four ways
 
