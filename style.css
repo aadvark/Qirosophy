@@ -87,3 +87,4 @@ dialog{border:0;border-radius:20px;padding:18px;background:#1b1416;color:#fff;wi
 .drawing{touch-action:none;cursor:crosshair;outline:3px solid var(--gold);outline-offset:3px}.pic .ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.drawing .over{opacity:.45;pointer-events:none}
 .act label{min-width:0}.act select{max-width:100%}
 @media(max-width:620px){.act #go{flex:1 0 100%;order:1}.act #clear{order:2}.act label{flex:1 1 auto}.act select{width:100%}}
+video{max-height:62vh;object-fit:contain}

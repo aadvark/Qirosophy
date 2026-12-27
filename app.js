@@ -17,8 +17,8 @@ $('plates').innerHTML = SIDES.map(s => `<section class="plate" id="p-${s}" aria-
   <div class="paper" id="paper-${s}">${guide(s)}</div>
   <p class="status" id="st-${s}" role="status"></p>
   <div class="row empty">
-    <label class="btn main">Take photo<input id="cam-${s}" type="file" accept="image/*" capture="environment"></label>
-    <label class="btn">Choose photo<input id="pick-${s}" type="file" accept="image/*"></label>
+    <label class="btn main take">Take photo<input id="cam-${s}" type="file" accept="image/*" capture="environment"></label>
+    <label class="btn choose">Choose photo<input id="pick-${s}" type="file" accept="image/*"></label>
     <button class="btn webcam" id="web-${s}" hidden>Use webcam</button>
   </div>
   <div class="tools">
@@ -169,17 +169,30 @@ async function savePdf() {
   finally { b.disabled = false; }
 }
 
-/* Webcam, for computers. Phones use their own camera app through Take photo. */
+/* Taking a photo. On an ordinary page and in the Android app, Take photo opens the
+   phone's own camera through the file input. Inside claude.ai that input may only
+   offer saved pictures, so there the page tries a live camera view instead, and says
+   so plainly when the host does not allow one. */
+const hosted = self !== top || !!window.claude?.hot;
 let stream = null;
 const stopCam = () => { stream?.getTracks().forEach(t => t.stop()); stream = null; if ($('camera').open) $('camera').close(); };
-async function webcam(side) {
-  try { stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } } }); }
-  catch { $('st-' + side).textContent = 'The webcam is not available here. Choose a photo instead.'; document.querySelectorAll('.webcam').forEach(b => b.hidden = true); return; }
-  $('video').srcObject = stream; $('camtitle').textContent = `Hold your ${side} palm to the camera`; $('camera').showModal();
+const NOCAM = 'This view cannot open the camera. Take the picture with your phone’s camera app, then tap Choose photo.';
+function noCamera() { document.querySelectorAll('.take,.webcam').forEach(b => b.hidden = true); document.querySelectorAll('.choose').forEach(b => b.classList.add('main')); }
+async function webcam(side, back) {
+  const st = $('st-' + side), wait = setTimeout(() => { st.textContent = 'Still waiting for the camera. If nothing opens, use Choose photo.'; }, 6000); st.textContent = 'Opening the camera…';
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 }, ...(back ? { facingMode: { ideal: 'environment' } } : {}) } }); }
+  catch { st.textContent = NOCAM; noCamera(); return; }
+  finally { clearTimeout(wait); }
+  st.textContent = ''; $('video').srcObject = stream; $('camtitle').textContent = `Hold your ${side} palm to the camera`; $('camera').showModal();
   $('snap').onclick = () => { const v = $('video'), c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; if (!c.width) return; c.getContext('2d').drawImage(v, 0, 0); c.toBlob(b => { stopCam(); setPhoto(side, b); }, 'image/jpeg', .92); };
 }
+if (hosted) {
+  for (const s of SIDES) $('cam-' + s).addEventListener('click', e => { e.preventDefault(); webcam(s, true); });
+  // Where the host can tell us beforehand that there is no camera, do not offer one
+  Promise.resolve(window.claude?.use?.('permissions')).then(p => p?.state?.('camera')).then(v => { if (v === 'unavailable') noCamera(); }).catch(() => {});
+}
 $('nocam').onclick = stopCam; $('camera').addEventListener('close', stopCam);
-if (navigator.mediaDevices?.getUserMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.webcam').forEach(b => b.hidden = false);
+if (!hosted && navigator.mediaDevices?.getUserMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.webcam').forEach(b => b.hidden = false);
 
 /* Which palm each tradition reads, given the answers and the palms there are */
 function rulesFor(got) {
