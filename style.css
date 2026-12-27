@@ -1,0 +1,51 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17120a);--ink:light-dark(#17120a,#fbf3e0);--gold:light-dark(#f7b21b,#3a2905);--on:light-dark(#17120a,#ffd36a);--deep:light-dark(#17120a,#0c0904);--on-bg:light-dark(#17120a,#ffd36a);--on-ink:light-dark(#fff,#17120a);--hot:#c2123f;--hott:light-dark(#b00d37,#ff7d9b);--rule:light-dark(#17120a33,#fbf3e033);--palm:#fff;--edge:#17120a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,52px)}h2{font-size:clamp(30px,4.6vw,42px)}h3{font-size:20px;line-height:1.25;margin:0 0 4px}h4{font-size:15px;margin:0;color:var(--hott)}p{margin:0;max-width:68ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+.gold{background:var(--gold);color:var(--on)}.dark{background:var(--deep);color:#fbf3e0}
+#top{padding-top:22px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px;margin-bottom:20px}
+.head p{max-width:46ch}
+#plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,28px)}
+.plate{background:#fff;color:#17120a;padding:clamp(10px,2vw,20px);display:flex;flex-direction:column;gap:10px;color-scheme:light}
+.plate h2{font-size:clamp(22px,3.4vw,30px)}
+.paper{flex:1;display:grid;place-items:center}.paper>svg{height:clamp(210px,40vh,400px);max-width:100%}
+.pic{position:relative}.pic canvas{display:block;max-width:100%;max-height:68vh;margin:auto}.over{position:absolute;inset:0;display:grid;place-items:center}.over svg{width:100%;height:100%;display:block}
+.tag{font-weight:700;stroke:#fff;paint-order:stroke;stroke-linejoin:round}
+.status{font-size:15px}.status:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn,.seg button,.names button,select{font:600 16px/1.2 Mukta,system-ui,sans-serif;color:inherit;background:none;border:2px solid currentColor;min-height:46px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;position:relative}
+.btn input[type=file]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.main{background:#17120a;color:#fff;border-color:#17120a}.small{font-size:15px;padding:8px 12px}
+.plate .row .btn{flex:1 1 auto}
+.btn[aria-pressed=true],.seg [aria-pressed=true],.names [aria-pressed=true]{background:var(--on-bg);color:var(--on-ink);border-color:var(--on-bg)}
+.btn:disabled{opacity:.45;cursor:default}
+:is(button,select,input,a,summary):focus-visible,.btn:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.seg{display:flex}.seg button{flex:1;padding:8px 6px;border-radius:0}.seg button+button{border-left:0}
+.tools{display:none;flex-direction:column;gap:10px}.full .tools{display:flex}.full .empty{display:none}
+.slide{display:grid;font-size:15px;font-weight:600}.slide input{accent-color:var(--hot);height:32px;margin:0;width:100%}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.check input{width:22px;height:22px;accent-color:var(--hot);margin:0}
+.act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;margin-top:22px}
+.act label{display:grid;gap:4px;font-weight:600;font-size:15px}.act select{background:var(--bg);color:var(--ink);border-color:var(--ink);font-size:16px}
+#go{background:var(--hot);border-color:var(--hot);color:#fff;font-size:20px;min-height:54px;padding-inline:28px}
+.note{margin-top:14px;font-size:15px}#progress{margin-top:12px;font-weight:700;font-size:18px}#progress:empty,#hint:empty{display:none}
+.whole{columns:2 320px;column-gap:44px;margin-block:22px;font-size:18px}.whole p{margin-bottom:.9em;break-inside:avoid}
+.ask{border-top:1px solid #fbf3e055;padding-block:18px}.ask p{font-size:18px}
+.item{border-top:2px solid var(--ink);padding-block:20px;margin-top:22px}.item header{margin-bottom:14px}
+.item h3[style]{display:flex;align-items:center;gap:10px}.item h3[style]::before{content:"";width:34px;height:7px;border-radius:9px;background:var(--c)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}.tog{margin-top:14px;max-width:80ch}.tog b{color:var(--hott)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;margin-block:20px}.mean{font-size:20px;font-weight:600}
+.atlas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;margin-top:22px;align-items:start}
+#map{background:var(--gold);display:grid;place-items:center;padding:16px}#map svg{max-height:560px;width:100%}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 20px}.names button{min-height:44px;padding:6px 12px;border-color:var(--rule);font-size:15px}
+#says{display:grid;gap:14px}#says h3{font-size:26px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:22px}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+dialog{border:0;padding:16px;background:#17120a;color:#fff;width:min(94vw,820px)}dialog::backdrop{background:#000b}video{width:100%;display:block;margin-block:10px;background:#000}
+@media(max-width:800px){.three,.atlas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#plates{grid-template-columns:minmax(0,1fr)}#plates:not(:has(.full)){grid-template-columns:repeat(2,minmax(0,1fr))}#plates:not(:has(.full)) .paper>svg{height:auto;width:100%}.two{grid-template-columns:minmax(0,1fr)}
+thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}th,td{border:0;padding:2px 0}th{font-size:19px}td::before{font-weight:700;color:var(--hott)}td:nth-child(2)::before{content:"Western: "}td:nth-child(3)::before{content:"Indian: "}td:nth-child(4)::before{content:"Chinese: "}}
