@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Qirosophy</string>
+    <string name="saved">Saved to Downloads</string>
+    <string name="no_camera">No camera app was found. Choose a photo instead.</string>
+    <color name="seal_red">#CE2D19</color>
+    <style name="Qirosophy" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/seal_red</item>
+        <item name="android:statusBarColor">@color/seal_red</item>
+        <item name="android:navigationBarColor">@color/seal_red</item>
+        <item name="android:colorAccent">@color/seal_red</item>
+    </style>
+</resources>

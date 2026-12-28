@@ -1,0 +1,74 @@
+plugins { id 'com.android.application' }
+
+// The release key stays out of the repository. Copy keystore.properties and the
+// key file into android/ to sign a release that updates the published app.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace = 'app.qirosophy'
+    compileSdk = 36
+    defaultConfig {
+        applicationId = 'app.qirosophy'
+        minSdk = 29
+        targetSdk = 36
+        versionCode = 2
+        versionName = '0.9.1'
+    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    if (signingFile.exists()) signingConfigs {
+        release {
+            storeFile = rootProject.file(signing.storeFile)
+            storePassword = signing.storePassword
+            keyAlias = signing.keyAlias
+            keyPassword = signing.keyPassword
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingFile.exists()) signingConfig = signingConfigs.release
+        }
+    }
+}
+
+dependencies { implementation 'androidx.core:core:1.16.0' }
+
+// The app is the web app from the repository root, copied in at build time.
+// One script tag is added to the copy, for saving files. The repository's files are not changed.
+abstract class CopyWebApp extends DefaultTask {
+    @Internal abstract DirectoryProperty getRoot()
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSources()
+    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getBridge()
+    @OutputDirectory abstract DirectoryProperty getOutput()
+    @Inject abstract FileSystemOperations getFiles()
+    @TaskAction void copy() {
+        def web = output.dir('web').get().asFile, base = root.get().asFile.toPath()
+        files.delete { it.delete(output) }
+        sources.files.each { f ->
+            def to = new File(web, base.relativize(f.toPath()).toString())
+            to.parentFile.mkdirs()
+            to.bytes = f.bytes
+        }
+        new File(web, 'android.js').bytes = bridge.get().asFile.bytes
+        def page = new File(web, 'index.html'), html = page.getText('UTF-8')
+        if (!html.contains('<script src=')) throw new GradleException('index.html has no script tag to put android.js in front of')
+        page.setText(html.replaceFirst('<script src=', '<script src="android.js"></script><script src='), 'UTF-8')
+        // The app has no internet permission, so anything loaded from the network would be missing.
+        def strays = []
+        web.eachFileRecurse { f ->
+            if (f.name ==~ /.*\.(html|js|css)/) (f.getText('UTF-8') =~ /(?:src=|<link[^>]*href=|url\(|load\(|fetch\(|import\()\s*["'`]?(https?:\/\/[^"'`)\s]+)/).each { strays << "${f.name}: ${it[1]}" }
+        }
+        if (strays) throw new GradleException('The web app loads these from the network, so the Android app would miss them:\n' + strays.join('\n'))
+    }
+}
+def copyWebApp = tasks.register('copyWebApp', CopyWebApp) {
+    def top = rootProject.projectDir.parentFile
+    root.set(top)
+    bridge.set(file('src/main/bridge/android.js'))
+    sources.from(fileTree(top) { exclude 'android/**', 'docs/**', 'node_modules/**', 'test/**', 'tests/**', '.*', '.*/**', '**/*.md', 'package*.json', 'LICENSE' })
+}
+androidComponents { onVariants(selector().all()) { it.sources.assets.addGeneratedSourceDirectory(copyWebApp) { t -> t.output } } }
